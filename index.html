@@ -262,28 +262,16 @@ body,.side,.card,.day,input,textarea,select,.top{transition:background-color .2s
 }
 
 
-/* Sidebar duck icon: fixed square, no stretching or flex shrink */
-.brand{min-width:0}
+/* Sidebar duck icon: preserve the complete image without cropping */
+.brand{min-width:0;align-items:center}
 .brand img{
-  display:block;
-  width:48px;
-  height:48px;
-  min-width:48px;
-  max-width:48px;
-  flex:0 0 48px;
-  aspect-ratio:1/1;
-  object-fit:cover;
-  object-position:center;
-  border-radius:13px;
-  border:2px solid #9b72b5;
-  background:#241a2c;
+  display:block;width:48px;height:48px;min-width:48px;max-width:48px;
+  flex:0 0 48px;aspect-ratio:1/1;object-fit:contain;object-position:center;
+  padding:2px;border-radius:13px;border:2px solid #9b72b5;background:#241a2c;
 }
 .brand span{min-width:0;line-height:1.2}
 @media(max-width:760px){
-  .brand img{
-    width:42px;height:42px;min-width:42px;max-width:42px;
-    flex:0 0 42px;border-radius:11px;
-  }
+  .brand img{width:42px;height:42px;min-width:42px;max-width:42px;flex:0 0 42px;border-radius:11px}
 }
 
 </style></head>
