@@ -9,7 +9,7 @@
   "theme_color": "#704080",
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/youssefahmedabodif7-dev/yousef-personal/main/yousef-duck.jpg",
+      "src": "./marwan-duck.jpg",
       "sizes": "640x640",
       "type": "image/jpeg",
       "purpose": "any maskable"

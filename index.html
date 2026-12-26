@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#8f1e34"><meta name="description" content="مروان - منظمك الشخصي للمذاكرة واليوم">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="https://raw.githubusercontent.com/youssefahmedabodif7-dev/yousef-personal/main/yousef-duck.jpg" type="image/jpeg">
+<meta name="theme-color" content="#704080"><meta name="description" content="مروان - منظمك الشخصي للمذاكرة واليوم">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="./marwan-duck.jpg" type="image/jpeg">
 <title>مروان | MARWAN</title>
 <style>:root{
   color-scheme:light;
@@ -16,7 +16,7 @@
 html{scroll-behavior:smooth}
 body{
   margin:0;min-height:100vh;color:var(--ink);
-  background:linear-gradient(135deg,rgba(13,13,18,.88),rgba(53,18,27,.82)),url("https://raw.githubusercontent.com/youssefahmedabodif7-dev/yousef-personal/main/yousef-duck.jpg") center/cover fixed;
+  background:linear-gradient(135deg,rgba(13,13,18,.88),rgba(53,18,27,.82)),url("./marwan-duck.jpg") center/cover fixed;
   font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6
 }
 button,input,textarea,select{font:inherit}
@@ -103,7 +103,7 @@ footer{color:#d4cbd0;font-size:12px;margin-top:28px;text-align:center}
   --main:#9160a5;--main-dark:#74182a;--soft:#39252b;--line:#484047;--good:#55b98e;
   --side-color:#17171d;--shadow:0 14px 30px rgba(0,0,0,.28)
 }
-:root[data-theme="dark"] body{background:linear-gradient(135deg,rgba(8,8,11,.94),rgba(39,10,20,.9)),url("https://raw.githubusercontent.com/youssefahmedabodif7-dev/yousef-personal/main/yousef-duck.jpg") center/cover fixed;color:var(--ink)}
+:root[data-theme="dark"] body{background:linear-gradient(135deg,rgba(8,8,11,.94),rgba(39,10,20,.9)),url("./marwan-duck.jpg") center/cover fixed;color:var(--ink)}
 :root[data-theme="dark"] .side{background:linear-gradient(160deg,#202027,#111116 72%,#310f19)}
 :root[data-theme="dark"] .top,:root[data-theme="dark"] .card,:root[data-theme="dark"] .teacher-card,:root[data-theme="dark"] .playlist-head,:root[data-theme="dark"] .playlist-videos{
   background:rgba(34,34,41,.97);border-color:#484047;color:var(--ink)
@@ -202,7 +202,7 @@ body,.side,.card,.day,input,textarea,select,.top{transition:background-color .2s
 }
 
 </style></head>
-<body><div class="app"><aside class="side"><div class="brand"><img src="https://raw.githubusercontent.com/youssefahmedabodif7-dev/yousef-personal/main/yousef-duck.jpg" alt="بطة مروان"> <span>مـروان</span></div><nav class="nav" id="nav">
+<body><div class="app"><aside class="side"><div class="brand"><img src="./marwan-duck.jpg" alt="بطة مروان"> <span>مـروان</span></div><nav class="nav" id="nav">
 <button class="active" data-page="home">الرئيسية</button><button data-page="week">الجدول الأسبوعي</button><button data-page="reminders">التذكيرات</button><button data-page="study">جدول المذاكرة</button><button data-page="pomodoro">بومودورو</button><button data-page="youtube">يوتيوب المذاكرة</button><button data-page="settings">الإعدادات</button><button data-page="about">حول البرنامج</button></nav></aside>
 <main><div class="top"><h1 id="pageTitle">الرئيسية</h1><div class="row"><button class="secondary" id="themeToggle" type="button" onclick="toggleTheme()">🌙 الوضع الداكن</button><span class="muted" id="today"></span></div></div>
 <section class="page active" id="home"><div class="card"><h2>أهلًا بيك 👋</h2><p class="muted">خلّي يومك مرتب وخطوة بخطوة توصل لهدفك.</p><div class="row"><button onclick="showPage('study')">ابدأ المذاكرة</button><button class="secondary" onclick="showPage('pomodoro')">شغّل المؤقت</button></div></div><div class="grid"><div class="card"><div class="muted">مهام المذاكرة</div><div class="stat" id="taskCount">0</div><small class="muted">مهام محفوظة</small></div><div class="card"><div class="muted">تذكيراتك</div><div class="stat" id="remCount">0</div><small class="muted">تذكيرات مضافة</small></div><div class="card"><div class="muted">التركيز</div><div class="stat">50 / 10</div><small class="muted">دقيقة تركيز / راحة</small></div></div><div class="card"><h3>ملاحظات سريعة</h3><textarea id="quickNote" placeholder="اكتب أي حاجة عايز تفتكرها..."></textarea><button onclick="saveNote()">حفظ الملاحظة</button></div></section>
