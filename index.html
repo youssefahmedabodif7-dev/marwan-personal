@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8f1e34"><meta name="description" content="مروان - منظمك الشخصي للمذاكرة واليوم">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="https://raw.githubusercontent.com/youssefahmedabodif7-dev/yousef-personal/main/yousef-duck.jpg" type="image/jpeg">
+<title>مروان | MARWAN</title>
+<style>:root{
+  color-scheme:light;
+  --bg:#e9e9ec;--panel:#f7f7f9;--ink:#24242b;--muted:#777781;
+  --main:#704080;--main-dark:#42234f;--soft:#eadff0;--line:#d2c7d8;
+  --good:#23866b;--side-color:#202027;--shadow:0 12px 28px rgba(25,18,22,.12);
+  --deep-shadow:0 7px 0 #382044,0 12px 20px rgba(35,12,18,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  background:linear-gradient(135deg,rgba(13,13,18,.88),rgba(53,18,27,.82)),url("./https://raw.githubusercontent.com/youssefahmedabodif7-dev/yousef-personal/main/yousef-duck.jpg") center/cover fixed;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6
+}
+button,input,textarea,select{font:inherit}
+button{
+  cursor:pointer;border:1px solid rgba(255,255,255,.13);border-radius:13px;
+  padding:11px 17px;color:#fff;font-weight:700;letter-spacing:.1px;
+  background:linear-gradient(180deg,#9160a5 0%,#704080 58%,#513060 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 5px 0 #382044,0 9px 16px rgba(50,10,20,.2);
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease
+}
+button:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 7px 0 #382044,0 13px 20px rgba(50,10,20,.25)}
+button:active{transform:translateY(3px);box-shadow:inset 0 2px 5px rgba(0,0,0,.2),0 2px 0 #382044}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(190,63,84,.35);outline-offset:2px}
+button.secondary{
+  color:#513060;border:1px solid #c5a6d1;
+  background:linear-gradient(180deg,#fff 0%,#f1e5e8 100%);
+  box-shadow:inset 0 1px 0 #fff,0 4px 0 #aa8db7,0 8px 14px rgba(30,10,15,.1)
+}
+button.secondary:hover{box-shadow:inset 0 1px 0 #fff,0 6px 0 #aa8db7,0 11px 17px rgba(30,10,15,.14)}
+button.danger{background:linear-gradient(180deg,#777780,#4e4e57);color:#fff;box-shadow:0 4px 0 #34343b,0 8px 14px #0002}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh;max-width:1600px;margin:0 auto}
+.side{
+  background:linear-gradient(160deg,#25252d 0%,#17171d 70%,#35121d 100%);
+  color:#fff;padding:25px 17px;border-left:1px solid rgba(255,255,255,.09);
+  position:sticky;top:0;height:100vh;box-shadow:8px 0 30px rgba(0,0,0,.18);z-index:5
+}
+.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:800;letter-spacing:.7px;margin-bottom:32px;color:#fff}
+.brand img{width:52px;height:52px;object-fit:cover;border-radius:16px;border:2px solid #b9364c;box-shadow:0 5px 14px #0006}
+.nav{display:grid;gap:9px}
+.nav button{
+  width:100%;text-align:right;color:#d0cbd0;background:transparent;border:1px solid transparent;
+  padding:12px 14px;border-radius:13px;box-shadow:none;font-weight:600
+}
+.nav button:hover{background:#ffffff0d;color:#fff;border-color:#ffffff12;transform:translateX(-3px);box-shadow:none}
+.nav button.active{
+  color:#fff;background:linear-gradient(110deg,#805092,#513060);
+  border-color:#a77cba;box-shadow:inset 0 1px 0 #ffffff35,0 5px 12px #0004
+}
+main{padding:30px;max-width:1240px;width:100%;margin:0 auto;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px;padding:16px 20px;border:1px solid #ffffff20;border-radius:18px;background:rgba(250,248,249,.94);box-shadow:var(--shadow)}
+.top h1{margin:0;font-size:27px;font-weight:800;color:#681629}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{
+  background:rgba(250,249,250,.96);padding:21px;border:1px solid rgba(255,255,255,.7);
+  border-radius:19px;margin-bottom:17px;box-shadow:var(--shadow);backdrop-filter:blur(12px)
+}
+.card h2,.card h3,.card h4{color:#681629;margin-top:0}
+.stat{font-size:31px;font-weight:800;color:var(--main);margin:8px 0}
+.page{display:none}.page.active{display:block;animation:pageIn .24s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.row{display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+.field{display:grid;gap:7px;margin:11px 0;flex:1;min-width:150px}
+.field label{font-weight:700;color:#4a3339}
+input,textarea,select{
+  width:100%;border:1px solid #d4c5ca;background:#fff;color:#29252a;
+  padding:12px 13px;border-radius:12px;box-shadow:inset 0 2px 4px rgba(20,10,15,.045);
+  transition:border-color .16s,box-shadow .16s
+}
+input:focus,textarea:focus,select:focus{outline:0;border-color:#805092;box-shadow:0 0 0 3px rgba(165,43,66,.12)}
+textarea{min-height:88px;resize:vertical}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}.item small{display:block;color:var(--muted);margin-top:4px}
+.timer{font-size:64px;text-align:center;font-weight:800;margin:18px;color:#8f1e34;font-variant-numeric:tabular-nums}
+.days{display:grid;grid-template-columns:repeat(7,minmax(120px,1fr));gap:9px;overflow:auto}
+.day{background:#fff;border:1px solid var(--line);padding:13px;border-radius:14px;min-height:120px;box-shadow:0 4px 12px #1a101408}
+.day b{color:var(--main)}
+.notice{background:#f8edf0;border:1px solid #d9c4e2;padding:13px 15px;border-radius:13px;color:#573568;font-size:14px}
+.yt{aspect-ratio:16/9;width:100%;border:0;border-radius:15px;box-shadow:0 12px 28px #0003}
+.hide{display:none!important}
+footer{color:#d4cbd0;font-size:12px;margin-top:28px;text-align:center}
+.teacher-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:11px}
+.teacher-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 12px #1a101408}
+.teacher-card small{display:block;color:var(--muted);margin-top:5px;direction:ltr;text-align:right}
+.teacher-link{display:inline-block;white-space:nowrap;text-decoration:none;background:var(--main);color:#fff;padding:9px 12px;border-radius:10px;font-size:13px}
+.playlist-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px;margin:10px 0;box-shadow:0 4px 12px #1a101408}
+.playlist-videos{padding:9px 13px 13px;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;margin-top:-11px;background:#fff}
+.playlist-player{position:relative;margin-top:13px}.playlist-player .yt{display:block}
+.player-nav{position:absolute;inset:auto 10px 10px 10px;display:flex;justify-content:space-between;pointer-events:none}
+.player-nav button{pointer-events:auto;opacity:.96;padding:8px 13px;box-shadow:0 3px 0 #382044,0 6px 12px #0005}
+.playlist-toggle{white-space:nowrap}
+:root[data-theme="dark"]{
+  color-scheme:dark;--bg:#151519;--panel:#222229;--ink:#f4f0f1;--muted:#b8afb4;
+  --main:#9160a5;--main-dark:#74182a;--soft:#39252b;--line:#484047;--good:#55b98e;
+  --side-color:#17171d;--shadow:0 14px 30px rgba(0,0,0,.28)
+}
+:root[data-theme="dark"] body{background:linear-gradient(135deg,rgba(8,8,11,.94),rgba(39,10,20,.9)),url("./https://raw.githubusercontent.com/youssefahmedabodif7-dev/yousef-personal/main/yousef-duck.jpg") center/cover fixed;color:var(--ink)}
+:root[data-theme="dark"] .side{background:linear-gradient(160deg,#202027,#111116 72%,#310f19)}
+:root[data-theme="dark"] .top,:root[data-theme="dark"] .card,:root[data-theme="dark"] .teacher-card,:root[data-theme="dark"] .playlist-head,:root[data-theme="dark"] .playlist-videos{
+  background:rgba(34,34,41,.97);border-color:#484047;color:var(--ink)
+}
+:root[data-theme="dark"] .top h1,:root[data-theme="dark"] .card h2,:root[data-theme="dark"] .card h3,:root[data-theme="dark"] .card h4{color:#f0c4cc}
+:root[data-theme="dark"] .field label{color:#e3d6da}
+:root[data-theme="dark"] input,:root[data-theme="dark"] textarea,:root[data-theme="dark"] select{background:#18181e;color:#f4f0f1;border-color:#51464d}
+:root[data-theme="dark"] .day{background:#25252c;border-color:#484047}
+:root[data-theme="dark"] .notice{background:#3a2028;border-color:#74404d;color:#f5dce2}
+:root[data-theme="dark"] button.secondary{background:linear-gradient(180deg,#45434b,#302e35);color:#f6e9ed;border-color:#62545b;box-shadow:inset 0 1px 0 #ffffff20,0 4px 0 #17171c,0 8px 14px #0004}
+:root[data-theme="dark"] .timer{color:#c39ad5}
+:root[data-theme="dark"] hr{border-color:var(--line)!important}
+:root[data-theme="dark"] .muted{color:#b8afb4}
+body,.side,.card,.day,input,textarea,select,.top{transition:background-color .2s,color .2s,border-color .2s}
+@media(max-width:900px){.app{grid-template-columns:215px minmax(0,1fr)}main{padding:20px}.side{padding:19px 12px}}
+@media(max-width:760px){
+  .app{display:block}.side{height:auto;position:relative;padding:13px;border-left:0;border-bottom:1px solid #ffffff20}
+  .brand{margin:0 7px 12px}.nav{display:flex;overflow:auto;padding:2px 0 8px}
+  .nav button{width:auto;white-space:nowrap;padding:9px 12px}.nav button:hover{transform:translateY(-2px)}
+  main{padding:14px}.top{padding:13px 14px;align-items:flex-start;flex-direction:column}.top h1{font-size:22px}
+  .card{padding:16px}.timer{font-size:50px}
+}
+/* Teacher channels layout and theme fixes */
+#youtube .teacher-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+  gap:14px;
+  align-items:stretch;
+  width:100%;
+  min-width:0;
+}
+#youtube .teacher-card{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:space-between;
+  gap:13px;
+  min-width:0;
+  max-width:100%;
+  overflow:hidden;
+  padding:16px;
+  background:linear-gradient(160deg,#292930,#202027);
+  border:1px solid #51434a;
+  color:#f5eef0;
+  box-shadow:0 8px 20px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.05);
+}
+#youtube .teacher-card>div:first-child{min-width:0;width:100%}
+#youtube .teacher-card b{
+  display:block;
+  color:#f4dce1;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+#youtube .teacher-card small{
+  color:#c6b9be;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  text-align:right;
+}
+#youtube .teacher-card .row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:stretch;
+  gap:9px;
+  width:100%;
+}
+#youtube .teacher-card .row button,
+#youtube .teacher-card>button{
+  flex:1 1 145px;
+  min-width:0;
+  white-space:normal;
+  line-height:1.4;
+}
+#youtube .teacher-card .teacher-link{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#youtube .card[style*="background:var(--panel)"]{
+  background:linear-gradient(145deg,#292930,#202027)!important;
+  border:1px solid #51434a;
+  color:#f5eef0;
+}
+:root[data-theme="dark"] #youtube .card[style*="background:var(--panel)"] h4{
+  color:#f2c6cf;
+}
+#youtube .card[style*="background:var(--panel)"] .field label{color:#eadde1}
+@media(max-width:520px){
+  #youtube .teacher-list{grid-template-columns:minmax(0,1fr)}
+  #youtube .teacher-card .row{flex-direction:column}
+  #youtube .teacher-card .row button,
+  #youtube .teacher-card>button{width:100%;flex-basis:auto}
+}
+
+</style></head>
+<body><div class="app"><aside class="side"><div class="brand"><img src="https://raw.githubusercontent.com/youssefahmedabodif7-dev/yousef-personal/main/yousef-duck.jpg" alt="البطة"> <span>يـوسـف</span></div><nav class="nav" id="nav">
+<button class="active" data-page="home">الرئيسية</button><button data-page="week">الجدول الأسبوعي</button><button data-page="reminders">التذكيرات</button><button data-page="study">جدول المذاكرة</button><button data-page="pomodoro">بومودورو</button><button data-page="youtube">يوتيوب المذاكرة</button><button data-page="settings">الإعدادات</button><button data-page="about">حول البرنامج</button></nav></aside>
+<main><div class="top"><h1 id="pageTitle">الرئيسية</h1><div class="row"><button class="secondary" id="themeToggle" type="button" onclick="toggleTheme()">🌙 الوضع الداكن</button><span class="muted" id="today"></span></div></div>
+<section class="page active" id="home"><div class="card"><h2>أهلًا بيك 👋</h2><p class="muted">خلّي يومك مرتب وخطوة بخطوة توصل لهدفك.</p><div class="row"><button onclick="showPage('study')">ابدأ المذاكرة</button><button class="secondary" onclick="showPage('pomodoro')">شغّل المؤقت</button></div></div><div class="grid"><div class="card"><div class="muted">مهام المذاكرة</div><div class="stat" id="taskCount">0</div><small class="muted">مهام محفوظة</small></div><div class="card"><div class="muted">تذكيراتك</div><div class="stat" id="remCount">0</div><small class="muted">تذكيرات مضافة</small></div><div class="card"><div class="muted">التركيز</div><div class="stat">50 / 10</div><small class="muted">دقيقة تركيز / راحة</small></div></div><div class="card"><h3>ملاحظات سريعة</h3><textarea id="quickNote" placeholder="اكتب أي حاجة عايز تفتكرها..."></textarea><button onclick="saveNote()">حفظ الملاحظة</button></div></section>
+<section class="page" id="week"><div class="card"><h3>جدولك الأسبوعي</h3><p class="muted">اضغط على اليوم لإضافة أو تعديل ملاحظة دراسية.</p><div class="days" id="days"></div><div class="field"><label>اليوم</label><select id="daySelect"><option>السبت</option><option>الأحد</option><option>الإثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option><option>الجمعة</option></select></div><div class="field"><label>المحتوى / الدرس</label><input id="dayText" placeholder="مثال: Science - 12:30"></div><button onclick="saveDay()">حفظ اليوم</button></div></section>
+<section class="page" id="reminders"><div class="card"><h3>إضافة تذكير</h3><div class="row"><div class="field"><label>اسم التذكير</label><input id="remText" placeholder="مثال: وقت المراجعة"></div><div class="field"><label>التاريخ والوقت</label><input id="remTime" type="datetime-local"></div></div><button onclick="addReminder()">إضافة</button><p class="notice">مهم: التذكيرات تعمل والبرنامج مفتوح. المتصفح قد يوقفها بعد إغلاقه أو إغلاق الجهاز؛ لا تعتمد عليها كمنبّه مضمون وهو مغلق.</p><div id="remList"></div></div></section>
+<section class="page" id="study"><div class="card"><h3>مهام المذاكرة</h3><div class="row"><div class="field"><label>المادة</label><input id="subject" placeholder="Science / Math / English"></div><div class="field"><label>المهمة</label><input id="task" placeholder="درس الوراثة مثلًا"></div></div><button onclick="addTask()">إضافة مهمة</button><div id="taskList"></div></div></section>
+<section class="page" id="pomodoro"><div class="card"><h3>مؤقت التركيز</h3><div class="timer" id="timer">50:00</div><p class="muted" style="text-align:center" id="timerMode">وقت التركيز</p><div class="row" style="justify-content:center"><button onclick="startTimer()">ابدأ</button><button class="secondary" onclick="pauseTimer()">إيقاف مؤقت</button><button class="secondary" onclick="resetTimer()">إعادة</button><button class="secondary" onclick="switchTimer()">تبديل 50/10</button></div></div></section>
+<section class="page" id="youtube"><div class="card"><h3>📚 اشتراكات المدرسين</h3><p class="muted">اختار المدرس، وهتظهر أحدث فيديوهاته هنا داخل البرنامج. اضغط تشغيل لمشاهدة الفيديو من غير ما تخرج من MARWAN.</p><div class="card" style="margin:14px 0;background:var(--panel)"><h4>＋ أضف قناة مدرس جديدة</h4><div class="field"><label>اسم المدرس</label><input id="teacherName" placeholder="مثال: مستر أحمد"></div><div class="field"><label>رابط قناة يوتيوب</label><input id="teacherUrl" placeholder="https://www.youtube.com/@channelname"></div><button onclick="addTeacherChannel()">إضافة القناة</button></div><div class="teacher-list" id="teacherList"></div><div id="teacherVideos" class="card" style="margin-top:14px"><p class="muted">اختار مدرسًا لعرض فيديوهاته هنا.</p></div><p class="notice">الفيديوهات بتظهر داخل البرنامج من موجز القناة. تشغيل الفيديو يعتمد على سماح صاحب الفيديو بالتضمين؛ بعض الفيديوهات قد لا تعمل داخل المواقع الخارجية.</p></div><div class="card"><h3>مكتبة فيديوهات المذاكرة</h3><p class="muted">أضف فيديوهاتك مرة واحدة، واحفظها لتشغيلها لاحقًا من هنا.</p><div class="field"><label>اسم الفيديو</label><input id="ytTitle" placeholder="مثال: شرح الوراثة - Science"></div><div class="field"><label>رابط فيديو يوتيوب</label><input id="ytUrl" placeholder="https://www.youtube.com/watch?v=..."></div><div class="row"><button onclick="addYoutubeVideo()">＋ إضافة للمكتبة</button><div class="field" style="margin:0;min-width:180px"><label>بحث يوتيوب</label><input id="ytQuery" placeholder="اكتب اسم الدرس"></div><button class="secondary" onclick="ytSearch()">بحث</button></div><div id="ytFrame" style="margin-top:16px"></div></div><div class="card"><h3>📂 قوائم تشغيل YouTube</h3><p class="muted">انسخ رابط الـ Playlist كامل من يوتيوب والصقه هنا. هتظهر عندك وتقدر تشغلها داخل MARWAN أو تمسحها وقت ما تحب.</p><div class="field"><label>اسم قائمة التشغيل (اختياري)</label><input id="playlistTitle" placeholder="مثال: مراجعة Science"></div><div class="field"><label>رابط قائمة التشغيل أو كودها</label><input id="playlistUrl" placeholder="https://www.youtube.com/playlist?list=PL..."></div><button onclick="addYoutubePlaylist()">＋ إضافة قائمة التشغيل</button><div id="playlistLibrary" style="margin-top:12px"></div></div><div class="card"><h3>📚 قوائم المواد</h3><p class="muted">كل فيديو متصنف حسب المادة. تقدر تغيّر تصنيف أي فيديو من القائمة نفسها.</p><div id="subjectPlaylists"></div></div><div class="card"><h3>فيديوهاتي المحفوظة</h3></div><div class="card"><h3>فيديوهاتي المحفوظة</h3><div id="ytLibrary"></div></div><div class="card" id="lessonSummaryCard"><h3>📝 ملخص الدرس</h3><p class="muted">اختار فيديو من المكتبة أو قوائم المواد، ثم الصق نص الدرس واكتب ملخصك. الملخص يتحفظ لكل فيديو على هذا الجهاز.</p><div class="field"><label>الفيديو</label><select id="summaryVideoSelect" onchange="loadLessonSummary()"><option value="">اختار فيديو</option></select></div><div class="field"><label>نص الدرس أو الترجمة (اختياري)</label><textarea id="summaryTranscript" rows="5" placeholder="الصق هنا نص الترجمة أو كلام الدرس..."></textarea></div><div class="field"><label>ملخص الدرس</label><textarea id="summaryText" rows="10" placeholder="اكتب الملخص: عنوان الدرس، التعريفات، الأفكار المهمة، القوانين، الأمثلة، وأسئلة المراجعة..."></textarea></div><div class="row"><button onclick="saveLessonSummary()">💾 حفظ الملخص</button><button class="secondary" onclick="printLessonSummary()">🖨️ طباعة الملخص</button><button class="secondary" onclick="clearLessonSummaryFields()">مسح الحقول</button></div><p class="notice" style="margin-top:12px">ملاحظة: الحفظ والتعديل والطباعة متاحة الآن. إنشاء ملخص تلقائي بالذكاء الاصطناعي يحتاج ربط خدمة آمنة للحصول على نص الفيديو وتلخيصه، ولم يتم ربطها بعد.</p></div><div class="card"><h3>سجل المشاهدة</h3><div id="ytHistory"></div><p class="notice">الفيديوهات تُحفظ على هذا الجهاز فقط. البحث يفتح نتائج يوتيوب في تبويب جديد، ويمكنك نسخ رابط الفيديو وإضافته للمكتبة.</p></div></section>
+<section class="page" id="settings"><div class="card"><h3>الإعدادات</h3><div class="field"><label>اسم العرض</label><input id="displayName" value="مروان"></div><button onclick="saveSettings()">حفظ الإعدادات</button></div><div class="card"><h3>🎨 خصّص ألوان البرنامج</h3><p class="muted">اختار اللون اللي تحبه لكل جزء، والتغيير هيظهر فورًا ويتحفظ على جهازك.</p><div class="grid"><div class="field"><label for="colorMain">لون الأزرار والعناصر الأساسية</label><input type="color" id="colorMain" value="#704080" oninput="previewColors()"></div><div class="field"><label for="colorBg">لون خلفية الصفحات</label><input type="color" id="colorBg" value="#e9e9ec" oninput="previewColors()"></div><div class="field"><label for="colorPanel">لون البطاقات</label><input type="color" id="colorPanel" value="#f7f7f9" oninput="previewColors()"></div><div class="field"><label for="colorSide">لون القائمة الجانبية</label><input type="color" id="colorSide" value="#202027" oninput="previewColors()"></div><div class="field"><label for="colorText">لون الكتابة</label><input type="color" id="colorText" value="#24242b" oninput="previewColors()"></div><div class="field"><label for="colorLine">لون الحدود</label><input type="color" id="colorLine" value="#d2c7d8" oninput="previewColors()"></div></div><div class="row"><button onclick="saveColors()">حفظ الألوان</button><button class="secondary" onclick="resetColors()">استعادة الألوان الأصلية</button></div></div><div class="card"><h3>النسخ الاحتياطي</h3><p class="muted">احفظ بياناتك في ملف، أو استرجع نسخة قديمة من جهازك.</p><div class="row"><button class="secondary" onclick="exportData()">تصدير نسخة احتياطية</button><button onclick="document.getElementById('backupFile').click()">استعادة نسخة احتياطية</button></div><input id="backupFile" type="file" accept=".json,application/json" class="hide" onchange="importBackupFile(event)"><p class="notice" style="margin-top:12px">الاستعادة هتدمج بيانات النسخة القديمة مع بياناتك الحالية، ومش هتمسح الفيديوهات أو القوائم الموجودة بالفعل.</p><button class="danger" onclick="clearData()">مسح بيانات هذا الجهاز</button><p class="muted">البيانات محفوظة محليًا على هذا الجهاز.</p></div></section>
+<section class="page" id="about"><div class="card"><h3>عن مروان</h3><p>مروان هو منظم شخصي للمذاكرة واليوم، بواجهة عربية بسيطة وأيقونة بطة.</p><p class="muted">الإصدار الأولي 1.0</p><p class="notice">تسجيل الدخول والمزامنة بين الأجهزة يحتاجان خادمًا وقاعدة بيانات وإعدادًا آمنًا. هذه النسخة لا تحتوي على حسابات أو سيرفر بعد.</p></div></section>
+<footer>MARWAN • بياناتك محفوظة على هذا المتصفح</footer></main></div>
+<script>
+const $=id=>document.getElementById(id);
+function applyTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem('marwanTheme',theme);const b=$('themeToggle');if(b)b.textContent=theme==='dark'?'☀️ الوضع الفاتح':'🌙 الوضع الداكن';}
+function toggleTheme(){applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');}
+applyTheme(localStorage.getItem('marwanTheme')||'light');const colorDefaults={main:'#704080',bg:'#e9e9ec',panel:'#f7f7f9',side:'#202027',text:'#24242b',line:'#d2c7d8'};function previewColors(){const map={main:'--main',bg:'--bg',panel:'--panel',side:'--side-color',text:'--ink',line:'--line'};Object.keys(map).forEach(k=>{let el=$('color'+k[0].toUpperCase()+k.slice(1));if(el)document.documentElement.style.setProperty(map[k],el.value);});document.querySelector('.side').style.background=$('colorSide').value;document.querySelectorAll('.day').forEach(x=>x.style.background=$('colorPanel').value)}function saveColors(){let c={};Object.keys(colorDefaults).forEach(k=>c[k]=$('color'+k[0].toUpperCase()+k.slice(1)).value);localStorage.setItem('yousefColors',JSON.stringify(c));previewColors();alert('اتحفظت ألوان البرنامج!')}function loadColors(){let c={...colorDefaults,...JSON.parse(localStorage.getItem('yousefColors')||'{}')};Object.keys(c).forEach(k=>{let el=$('color'+k[0].toUpperCase()+k.slice(1));if(el)el.value=c[k]});previewColors()}function resetColors(){localStorage.removeItem('yousefColors');loadColors();alert('رجعنا الألوان الأصلية')}loadColors();
+let db=JSON.parse(localStorage.getItem('marwanDB')||'{"tasks":[],"reminders":[],"days":{},"note":"","name":"مروان","youtubeVideos":[],"youtubeHistory":[],"youtubePlaylists":[],"teacherChannels":[],"lessonSummaries":{}}');db.youtubeVideos=db.youtubeVideos||[];const sciencePlaylist=["W13RGEf-hOs","cXIM5MY24Ss","L8kkqh9KPuk","W2tlXnHlzIg","Ji0zN_sJxDw","20hbGtxAw2k","xPqlSJB5GHE","bMc9qw87xiM","YvAWXB-daOk","FtVdHj4RexI","X6huMapHaTs","xwgJ8ktHHKc","-odIKimJSmM","E0Eha20Lc1Q"].map((id,i)=>({id,title:"Science – فيديو "+String(i+1).padStart(2,"0")}));let scienceCurrentIndex=0;const scienceIds=new Set(sciencePlaylist.map(v=>v.id));db.youtubeVideos=[...sciencePlaylist,...db.youtubeVideos.filter(v=>!scienceIds.has(v.id))];db.youtubeHistory=db.youtubeHistory||[];db.lessonSummaries=db.lessonSummaries||{};db.youtubePlaylists=db.youtubePlaylists||[];db.teacherChannels=db.teacherChannels||[["مستر باسل هاني","https://www.youtube.com/@Mr.Basel-Hany/videos"],["الخطة التعليمية – الثالث الإعدادي","https://www.youtube.com/@elkheta-middle33/videos"],["مستر مصطفى شحاتة","https://www.youtube.com/@MostafaShehata-218/videos"],["مستر عمر يعقوب","https://www.youtube.com/@omaryakout4171/videos"],["مستر محمد أشرف","https://www.youtube.com/@mrmohamedashraf/videos"]].map(([name,url])=>({name,url}));
+function persist(){localStorage.setItem('marwanDB',JSON.stringify(db));render()}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('pageTitle').textContent=document.querySelector('[data-page="'+p+'"]').textContent}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function render(){ renderSummaryVideoOptions(); $('taskCount').textContent=db.tasks.length;$('remCount').textContent=db.reminders.length;renderYoutubeLists();renderSubjectPlaylists();renderSciencePlaylist();renderTeacherChannels();$('quickNote').value=db.note||'';$('displayName').value=db.name||'مروان';
+$('taskList').innerHTML=db.tasks.map((t,i)=>'<div class="item"><div><b>'+esc(t.subject)+'</b><small>'+esc(t.task)+'</small></div><div class="row"><input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleTask('+i+')"><button class="danger" onclick="delTask('+i+')">حذف</button></div></div>').join('')||'<p class="muted">لسه مفيش مهام.</p>';
+$('remList').innerHTML=db.reminders.map((r,i)=>'<div class="item"><div><b>'+esc(r.text)+'</b><small>'+new Date(r.time).toLocaleString('ar-EG')+'</small></div><button class="danger" onclick="delReminder('+i+')">حذف</button></div>').join('')||'<p class="muted">مفيش تذكيرات.</p>';
+$('days').innerHTML=['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'].map(d=>'<div class="day"><b>'+d+'</b><p>'+esc(db.days[d]||'لا توجد ملاحظات')+'</p><button class="secondary" onclick="selectDay(\''+d+'\')">تعديل</button></div>').join('')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addTask(){if(!$('subject').value.trim()||!$('task').value.trim())return alert('اكتب المادة والمهمة');db.tasks.push({subject:$('subject').value,task:$('task').value,done:false});$('subject').value='';$('task').value='';persist()}
+function toggleTask(i){db.tasks[i].done=!db.tasks[i].done;persist()}function delTask(i){db.tasks.splice(i,1);persist()}
+function addReminder(){let text=$('remText').value,time=$('remTime').value;if(!text||!time)return alert('اكتب اسم التذكير والوقت');db.reminders.push({text,time,notified:false});$('remText').value='';persist()}
+function delReminder(i){db.reminders.splice(i,1);persist()}
+function saveDay(){db.days[$('daySelect').value]=$('dayText').value;persist()}function selectDay(d){$('daySelect').value=d;$('dayText').value=db.days[d]||''}
+function saveNote(){db.note=$('quickNote').value;persist();alert('اتحفظت الملاحظة')}
+function saveSettings(){db.name=$('displayName').value||'مروان';persist();alert('اتحفظت الإعدادات')}
+function clearData(){if(confirm('متأكد إنك عايز تمسح كل البيانات المحفوظة على هذا الجهاز؟')){localStorage.removeItem('marwanDB');location.reload()}}
+function exportData(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='yousef-backup.json';a.click();URL.revokeObjectURL(u)}
+async function importBackupFile(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ try{
+  const imported=JSON.parse(await file.text());
+  if(!imported||typeof imported!=='object'||Array.isArray(imported))throw new Error('الملف مش نسخة احتياطية صحيحة.');
+  const known=['tasks','reminders','days','note','name','youtubeVideos','youtubeHistory','youtubePlaylists','teacherChannels','lessonSummaries'];
+  if(!known.some(k=>Object.prototype.hasOwnProperty.call(imported,k)))throw new Error('الملف مفيهوش بيانات MARWAN معروفة.');
+  const mergeList=(current,older,keyFn)=>{const out=[],seen=new Set();[...(Array.isArray(older)?older:[]),...(Array.isArray(current)?current:[])].forEach(item=>{if(!item||typeof item!=='object')return;const key=keyFn(item);if(seen.has(key))return;seen.add(key);out.push(item)});return out};
+  const oldVideos=Array.isArray(imported.youtubeVideos)?imported.youtubeVideos:[];
+  const oldPlaylists=Array.isArray(imported.youtubePlaylists)?imported.youtubePlaylists:[];
+  const oldHistory=Array.isArray(imported.youtubeHistory)?imported.youtubeHistory:[];
+  const oldTeachers=Array.isArray(imported.teacherChannels)?imported.teacherChannels:[];
+  const oldTasks=Array.isArray(imported.tasks)?imported.tasks:[];
+  const oldReminders=Array.isArray(imported.reminders)?imported.reminders:[];
+  const counts={videos:oldVideos.length,playlists:oldPlaylists.length,history:oldHistory.length};
+  db.youtubeVideos=mergeList(db.youtubeVideos,oldVideos,x=>x.id||x.url||JSON.stringify(x));
+  db.youtubePlaylists=mergeList(db.youtubePlaylists,oldPlaylists,x=>x.id||x.url||JSON.stringify(x));
+  db.youtubeHistory=mergeList(db.youtubeHistory,oldHistory,x=>x.id||JSON.stringify(x));
+  db.teacherChannels=mergeList(db.teacherChannels,oldTeachers,x=>x.url||x.name||JSON.stringify(x));
+  db.tasks=mergeList(db.tasks,oldTasks,x=>JSON.stringify([x.subject,x.task]));
+  db.reminders=mergeList(db.reminders,oldReminders,x=>JSON.stringify([x.text,x.time]));
+  db.days={...(imported.days&&typeof imported.days==='object'?imported.days:{}),...(db.days||{})};
+  db.lessonSummaries={...(imported.lessonSummaries&&typeof imported.lessonSummaries==='object'?imported.lessonSummaries:{}),...(db.lessonSummaries||{})};
+  if(!db.note&&typeof imported.note==='string')db.note=imported.note;
+  if((!db.name||db.name==='مروان')&&typeof imported.name==='string')db.name=imported.name;
+  localStorage.setItem('marwanDB',JSON.stringify(db));
+  alert('تم استيراد ودمج النسخة بنجاح!\\nفيديوهات النسخة: '+counts.videos+'\\nقوائم التشغيل: '+counts.playlists+'\\nسجل المشاهدة: '+counts.history+'\\nبياناتك الحالية فضلت محفوظة.');
+  location.reload();
+ }catch(err){alert('تعذر استيراد النسخة: '+(err&&err.message?err.message:'ملف غير صالح.'))}
+ finally{event.target.value=''}
+}
+
+function validChannelUrl(raw){try{let u=new URL(raw);if(!['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname))return '';let p=u.pathname.replace(/\/$/,'');if(!(/^\/@[\w.-]+$/.test(p)||/^\/(channel|c|user)\/[\w.-]+$/.test(p)))return '';return u.origin+p+'/videos'}catch(e){return ''}}let teacherVideoCache={};
+function renderTeacherChannels(){let el=$('teacherList');if(!el)return;el.innerHTML=db.teacherChannels.map((c,i)=>'<div class="teacher-card"><div><b>'+esc(c.name)+'</b><small>'+esc(c.url)+'</small></div><div class="row"><button class="teacher-link" onclick="loadTeacherVideos('+i+')">عرض الفيديوهات داخل البرنامج</button><button class="danger" onclick="deleteTeacherChannel('+i+')">حذف</button></div></div>').join('')||'<p class="muted">لم تضف قنوات بعد.</p>'}
+async function loadTeacherVideos(i){let c=db.teacherChannels[i],box=$('teacherVideos');if(!c||!box)return;box.innerHTML='<p class="muted">جاري تحميل فيديوهات '+esc(c.name)+'...</p>';try{let u=new URL(c.url),handle=u.pathname.match(/@[^/]+/);if(!handle)throw new Error('الرابط يحتاج قناة بصيغة @handle');let feed='https://rsshub.app/youtube/user/'+handle[0];let res=await fetch(feed);if(!res.ok)throw new Error('مصدر الفيديوهات غير متاح حاليًا');let xml=new DOMParser().parseFromString(await res.text(),'text/xml');if(xml.querySelector('parsererror'))throw new Error('تعذر قراءة قائمة الفيديوهات');let items=[...xml.querySelectorAll('item')].slice(0,20).map(x=>{let link=x.querySelector('link')?.textContent||'';let id=x.getElementsByTagName('yt:videoId')[0]?.textContent||youtubeId(link);return {id,title:x.querySelector('title')?.textContent||'فيديو بدون اسم',date:x.querySelector('pubDate')?.textContent||''}}).filter(x=>x.id);if(!items.length)throw new Error('لم يتم العثور على فيديوهات لهذه القناة');teacherVideoCache[i]=items;box.innerHTML='<h4>فيديوهات '+esc(c.name)+'</h4><div class="teacher-list">'+items.map(v=>'<div class="teacher-card"><div><b>'+esc(v.title)+'</b><small>'+esc(v.date)+'</small></div><button onclick="playYoutube(\''+v.id+'\',\''+esc(v.title).replace(/'/g,'&#39;')+'\')">▶ تشغيل هنا</button></div>').join('')+'</div>';}catch(e){box.innerHTML='<p class="notice">مش قادرين نحمل فيديوهات القناة دلوقتي. جرّب تاني بعد شوية، أو أضف روابط الفيديوهات للمكتبة تحت. السبب: '+esc(e.message)+'</p>';}}
+function addTeacherChannel(){let name=$('teacherName').value.trim(),url=validChannelUrl($('teacherUrl').value.trim());if(!name)return alert('اكتب اسم المدرس الأول.');if(!url)return alert('اكتب رابط قناة يوتيوب صحيحًا مثل youtube.com/@channelname');if(db.teacherChannels.some(c=>c.url===url))return alert('القناة دي مضافة بالفعل.');db.teacherChannels.push({name,url});$('teacherName').value='';$('teacherUrl').value='';persist();alert('تمت إضافة قناة المدرس.')}function deleteTeacherChannel(i){if(confirm('تحذف القناة دي من قائمتك؟')){db.teacherChannels.splice(i,1);persist()}}function ytSearch(){let q=$('ytQuery').value.trim();if(q)window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank','noopener')}
+function youtubeId(v){let id='';try{let u=new URL(v);if(u.hostname.includes('youtu.be'))id=u.pathname.slice(1);else id=u.searchParams.get('v')||u.pathname.split('/').pop()}catch(e){}return /^[\w-]{11}$/.test(id)?id:''}function playYoutube(id,title){$('ytFrame').innerHTML='<iframe class="yt" src="https://www.youtube-nocookie.com/embed/'+id+'" allowfullscreen title="'+esc(title||'فيديو المذاكرة')+'"></iframe>';db.youtubeHistory.unshift({id,title:title||'فيديو بدون اسم',date:Date.now()});db.youtubeHistory=db.youtubeHistory.filter((v,i,a)=>a.findIndex(x=>x.id===v.id)===i).slice(0,30);localStorage.setItem('marwanDB',JSON.stringify(db));renderYoutubeLists()}function youtubePlaylistId(raw){let v=raw.trim();try{let u=new URL(v);if(!['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com'].includes(u.hostname))return '';v=u.searchParams.get('list')||'';}catch(e){}return /^[A-Za-z0-9_-]{10,}$/.test(v)?v:''}
+function addYoutubePlaylist(){let id=youtubePlaylistId($('playlistUrl').value);if(!id)return alert('الرابط مش واضح. انسخ رابط قائمة تشغيل YouTube كاملًا.');if(db.youtubePlaylists.some(p=>p.id===id))return alert('قائمة التشغيل دي مضافة بالفعل.');let title=$('playlistTitle').value.trim()||'قائمة تشغيل جديدة';db.youtubePlaylists.unshift({id,title});$('playlistTitle').value='';$('playlistUrl').value='';persist();alert('اتضافت قائمة التشغيل!')}
+let openPlaylistIndex=-1,externalPlaylistPosition=0;function playYoutubePlaylist(i,index=0){let p=db.youtubePlaylists[i];if(!p)return;openPlaylistIndex=i;externalPlaylistPosition=Math.max(0,index);$("ytFrame").innerHTML='<div class="playlist-player"><iframe class="yt" src="https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(p.id)+'&index='+externalPlaylistPosition+'&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="'+esc(p.title)+'"></iframe><div class="player-nav"><button class="secondary" onclick="stepExternalPlaylist(-1)">◀ السابق</button><button onclick="stepExternalPlaylist(1)">التالي ▶</button></div></div>'}function stepExternalPlaylist(delta){if(openPlaylistIndex<0)return;externalPlaylistPosition=Math.max(0,externalPlaylistPosition+delta);playYoutubePlaylist(openPlaylistIndex,externalPlaylistPosition)}
+function deleteYoutubePlaylist(i){if(confirm('تمسح قائمة التشغيل دي من البرنامج؟')){db.youtubePlaylists.splice(i,1);persist()}}
+function playVideo(){let id=youtubeId($('ytUrl').value.trim());if(!id)return alert('الرابط مش واضح. استخدم رابط فيديو يوتيوب عادي.');playYoutube(id,$('ytTitle').value.trim()||'فيديو المذاكرة')}function addYoutubeVideo(){let id=youtubeId($('ytUrl').value.trim());if(!id)return alert('اكتب رابط فيديو يوتيوب صحيح الأول.');let title=$('ytTitle').value.trim()||'فيديو المذاكرة';if(db.youtubeVideos.some(v=>v.id===id))return alert('الفيديو ده موجود بالفعل في مكتبتك.');db.youtubeVideos.unshift({id,title});$('ytTitle').value='';$('ytUrl').value='';persist();playYoutube(id,title)}function renderYoutubeLists(){let lib=$('ytLibrary'),hist=$('ytHistory'),pls=$('playlistLibrary');if(pls)pls.innerHTML=(db.youtubePlaylists||[]).map((p,i)=>'<div><div class="playlist-head"><div><b>'+esc(p.title)+'</b><small class="muted" style="display:block;margin-top:4px">قائمة تشغيل YouTube</small></div><div class="row"><button class="secondary playlist-toggle" onclick="toggleYoutubePlaylist('+i+')">'+(openPlaylistIndex===i?'إخفاء الفيديوهات ▲':'عرض الفيديوهات ▼')+'</button><button class="danger" onclick="deleteYoutubePlaylist('+i+')">حذف</button></div></div>'+(openPlaylistIndex===i?'<div class="playlist-videos"><p class="muted">افتح القائمة في المشغّل؛ تقدر تعرض كل فيديوهاتها من زر قائمة التشغيل داخل مشغّل YouTube.</p><button onclick="playYoutubePlaylist('+i+',0)">▶ فتح القائمة في المشغّل</button></div>':'')+'</div>').join('')||'<p class="muted">لسه مفيش قوائم تشغيل. الصق أول رابط فوق.</p>';if(!lib||!hist)return;lib.innerHTML=db.youtubeVideos.map((v,i)=>'<div class="item"><div><b>'+esc(v.title)+'</b></div><div class="row"><button onclick="playYoutube(\''+v.id+'\',\''+esc(v.title).replace(/\'/g,'&#39;')+'\')">تشغيل</button><button class="danger" onclick="deleteYoutubeVideo('+i+')">حذف</button></div></div>').join('')||'<p class="muted">لسه مفيش فيديوهات محفوظة. أضف أول فيديو من فوق.</p>';hist.innerHTML=db.youtubeHistory.map(v=>'<div class="item"><div><b>'+esc(v.title)+'</b><small>'+new Date(v.date).toLocaleString("ar-EG")+'</small></div><button class="secondary" onclick="playYoutube(\''+v.id+'\',\''+esc(v.title).replace(/\'/g,'&#39;')+'\')">تشغيل تاني</button></div>').join('')||'<p class="muted">الفيديوهات اللي تشغلها هتظهر هنا.</p>'}function toggleYoutubePlaylist(i){openPlaylistIndex=openPlaylistIndex===i?-1:i;renderYoutubeLists()}
+const subjectNames=["Science","Math","English","French","Social Studies","Arabic","ICT","غير مصنف"];
+let openSubjectPlaylist="Science",subjectPlayback={subject:"",index:0};
+function inferVideoSubject(v){
+ if(v.subject && subjectNames.includes(v.subject)) return v.subject;
+ const t=String(v.title||"").toLowerCase();
+ if(/science|ساينس|علوم/.test(t)) return "Science";
+ if(/math|ماث|رياضيات/.test(t)) return "Math";
+ if(/english|انجليزي|إنجليزي/.test(t)) return "English";
+ if(/french|فرنساوي|فرنسي/.test(t)) return "French";
+ if(/social|دراسات|درسات/.test(t)) return "Social Studies";
+ if(/arabic|عربي|لغة عربية/.test(t)) return "Arabic";
+ if(/ict|computer|كمبيوتر|حاسب/.test(t)) return "ICT";
+ return "غير مصنف";
+}
+function setVideoSubject(id,subject){
+ const v=db.youtubeVideos.find(x=>x.id===id);if(!v)return;
+ v.subject=subjectNames.includes(subject)?subject:"غير مصنف";
+ persist();
+}
+function renderSubjectPlaylists(){
+ const root=$("subjectPlaylists");if(!root)return;
+ const groups={};subjectNames.forEach(n=>groups[n]=[]);
+ db.youtubeVideos.forEach(v=>groups[inferVideoSubject(v)].push(v));
+ root.innerHTML=subjectNames.filter(n=>groups[n].length).map(subject=>{
+  const videos=groups[subject];
+  const rows=videos.map((v,i)=>'<div class="item"><div style="min-width:0;flex:1"><b>'+esc(v.title)+'</b><small>'+esc(subject)+' • فيديو '+(i+1)+' من '+videos.length+'</small><label class="field" style="max-width:190px;margin:6px 0 0"><span class="muted">تغيير المادة</span><select onchange="setVideoSubject(\''+v.id+'\',this.value)">'+subjectNames.map(n=>'<option value="'+n+'" '+(n===subject?'selected':'')+'>'+n+'</option>').join('')+'</select></label></div><button onclick="playSubjectVideo(\''+subject+'\','+i+')">▶ تشغيل</button></div>').join('');
+  return '<div class="playlist-head"><div><b>'+subject+'</b><small class="muted" style="display:block;margin-top:4px">'+videos.length+' فيديو</small></div><button class="secondary playlist-toggle" onclick="toggleSubjectPlaylist(\''+subject+'\')">'+(openSubjectPlaylist===subject?'إخفاء الفيديوهات ▲':'عرض الفيديوهات ▼')+'</button></div>'+(openSubjectPlaylist===subject?'<div class="playlist-videos">'+rows+'</div>':'');
+ }).join('')||'<p class="muted">أضف فيديوهات للمكتبة عشان تظهر قوائم المواد هنا.</p>';
+}
+function toggleSubjectPlaylist(subject){openSubjectPlaylist=openSubjectPlaylist===subject?"":subject;renderSubjectPlaylists()}
+function renderSummaryVideoOptions(){
+ const sel=$("summaryVideoSelect");if(!sel)return;
+ const old=sel.value;
+ sel.innerHTML='<option value="">اختار فيديو</option>'+db.youtubeVideos.map(v=>'<option value="'+v.id+'">'+esc(v.title)+'</option>').join('');
+ if(db.youtubeVideos.some(v=>v.id===old))sel.value=old;
+}
+function loadLessonSummary(){
+ const id=$("summaryVideoSelect").value;
+ const saved=(db.lessonSummaries||{})[id]||{};
+ $("summaryTranscript").value=saved.transcript||"";
+ $("summaryText").value=saved.summary||"";
+}
+function saveLessonSummary(){
+ const id=$("summaryVideoSelect").value;
+ if(!id)return alert("اختار الفيديو الأول.");
+ db.lessonSummaries=db.lessonSummaries||{};
+ db.lessonSummaries[id]={transcript:$("summaryTranscript").value,summary:$("summaryText").value,updatedAt:Date.now()};
+ localStorage.setItem("marwanDB",JSON.stringify(db));
+ alert("اتحفظ ملخص الفيديو بنجاح.");
+}
+function clearLessonSummaryFields(){$("summaryTranscript").value="";$("summaryText").value="";}
+function printLessonSummary(){
+ const id=$("summaryVideoSelect").value;
+ if(!id)return alert("اختار الفيديو الأول.");
+ const v=db.youtubeVideos.find(x=>x.id===id);
+ const title=v?v.title:"ملخص الدرس";
+ const body=$("summaryText").value.trim();
+ if(!body)return alert("اكتب الملخص الأول.");
+ const w=window.open("","_blank");
+ if(!w)return alert("اسمح بفتح النوافذ المنبثقة للطباعة.");
+ w.document.write('<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>body{font-family:Tahoma,Arial;padding:35px;line-height:1.9;color:#222}h1{color:#a52f3d;border-bottom:2px solid #a52f3d;padding-bottom:10px}pre{white-space:pre-wrap;font:17px/1.9 Tahoma,Arial}</style></head><body><h1>'+esc(title)+'</h1><pre>'+esc(body)+'</pre><script>window.onload=function(){window.print()}<\/script></body></html>');
+ w.document.close();
+}
+
+function playSubjectVideo(subject,index){
+ const videos=db.youtubeVideos.filter(v=>inferVideoSubject(v)===subject);
+ if(index<0||index>=videos.length)return;
+ subjectPlayback={subject,index};
+ const v=videos[index];
+ $("ytFrame").innerHTML='<div class="playlist-player"><iframe class="yt" src="https://www.youtube-nocookie.com/embed/'+v.id+'?rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="'+esc(v.title)+'"></iframe><div class="player-nav"><button class="secondary" onclick="playSubjectStep(-1)">◀ السابق</button><button onclick="playSubjectStep(1)">التالي ▶</button></div></div>';
+ db.youtubeHistory.unshift({id:v.id,title:v.title,date:Date.now()});
+ db.youtubeHistory=db.youtubeHistory.filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i).slice(0,30);
+ localStorage.setItem("marwanDB",JSON.stringify(db));renderYoutubeLists();
+}
+function playSubjectStep(delta){
+ const videos=db.youtubeVideos.filter(v=>inferVideoSubject(v)===subjectPlayback.subject);
+ if(!videos.length)return;
+ const next=Math.max(0,Math.min(videos.length-1,subjectPlayback.index+delta));
+ if(next!==subjectPlayback.index)playSubjectVideo(subjectPlayback.subject,next);
+}
+
+function toggleSciencePlaylist(){const el=$('sciencePlaylistList'),b=$('scienceToggle');if(!el)return;const opening=el.classList.contains('hide');el.classList.toggle('hide',!opening);b.textContent=opening?'إخفاء الفيديوهات ▲':'عرض الفيديوهات ▼'}function renderSciencePlaylist(){const el=$('sciencePlaylistList');if(!el)return;el.innerHTML=sciencePlaylist.map((v,i)=>'<div class="item"><div><b>'+(i+1)+'. '+esc(v.title)+'</b><small>Science • فيديو '+(i+1)+' من 14</small></div><button onclick="playScienceVideo('+i+')">▶ تشغيل</button></div>').join('')}function renderSciencePlayer(){const v=sciencePlaylist[scienceCurrentIndex];$('ytFrame').innerHTML='<div class="playlist-player"><iframe class="yt" src="https://www.youtube-nocookie.com/embed/'+v.id+'?rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="'+esc(v.title)+'"></iframe><div class="player-nav"><button class="secondary" onclick="playSciencePrevious()">◀ السابق</button><button onclick="playScienceNext()">التالي ▶</button></div></div>'}function playScienceVideo(i){if(i<0||i>=sciencePlaylist.length)return;scienceCurrentIndex=i;renderSciencePlayer();db.youtubeHistory.unshift({id:sciencePlaylist[i].id,title:sciencePlaylist[i].title,date:Date.now()});db.youtubeHistory=db.youtubeHistory.filter((v,j,a)=>a.findIndex(x=>x.id===v.id)===j).slice(0,30);localStorage.setItem("marwanDB",JSON.stringify(db));renderYoutubeLists()}function playScienceNext(){playScienceVideo((scienceCurrentIndex+1)%sciencePlaylist.length)}function playSciencePrevious(){playScienceVideo((scienceCurrentIndex-1+sciencePlaylist.length)%sciencePlaylist.length)}
+let remaining=3000,mode=50,interval=null;function paintTimer(){$('timer').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');$('timerMode').textContent=mode===50?'وقت التركيز':'وقت الراحة'}
+function startTimer(){if(interval)return;interval=setInterval(()=>{remaining--;paintTimer();if(remaining<=0){pauseTimer();if('Notification'in window&&Notification.permission==='granted')new Notification('مروان',{body:mode===50?'خلص وقت التركيز!':'خلصت الراحة!'});alert(mode===50?'خلصت 50 دقيقة تركيز. خد راحة!':'خلصت الراحة. جاهز لجولة جديدة؟');}},1000)}
+function pauseTimer(){clearInterval(interval);interval=null}function resetTimer(){pauseTimer();remaining=mode*60;paintTimer()}function switchTimer(){pauseTimer();mode=mode===50?10:50;resetTimer()}
+function checkReminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;let now=Date.now();db.reminders.forEach(r=>{if(!r.notified&&new Date(r.time).getTime()<=now){new Notification('تذكير: '+r.text);r.notified=true;localStorage.setItem('marwanDB',JSON.stringify(db))}})}
+if('Notification'in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});setInterval(checkReminders,15000);
+$('today').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));render();paintTimer();
+</script></body></html>
