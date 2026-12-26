@@ -201,6 +201,66 @@ body,.side,.card,.day,input,textarea,select,.top{transition:background-color .2s
   #youtube .teacher-card>button{width:100%;flex-basis:auto}
 }
 
+
+/* Mobile comfort layout: compact navigation and controls */
+@media(max-width:760px){
+  .side{padding:10px 11px}
+  .brand{gap:9px;font-size:19px;margin:0 3px 9px}
+  .brand img{width:40px;height:40px;border-radius:12px}
+  .nav{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:6px;
+    overflow:visible;
+    padding:2px 0 5px;
+  }
+  .nav button{
+    width:100%;
+    min-width:0;
+    min-height:42px;
+    padding:7px 4px;
+    border-radius:10px;
+    font-size:12px;
+    line-height:1.35;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    text-align:center;
+  }
+  .nav button:hover{transform:none}
+  main{padding:11px}
+  .top{padding:10px 12px;margin-bottom:13px;gap:8px;border-radius:14px}
+  .top h1{font-size:19px}
+  .top .row{gap:7px;width:100%;flex-wrap:wrap}
+  .card{padding:13px;margin-bottom:12px;border-radius:15px}
+  .card h2{font-size:19px}
+  .card h3{font-size:16px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .grid .card{padding:11px;margin-bottom:8px;min-width:0}
+  .stat{font-size:25px}
+  button{padding:9px 12px;font-size:13px;border-radius:10px}
+  input,textarea,select{padding:10px 11px;font-size:14px}
+  .row{gap:8px}
+  .row>button{max-width:100%}
+  .timer{font-size:44px;margin:12px}
+  .teacher-list{grid-template-columns:minmax(0,1fr);gap:9px}
+  .teacher-card{padding:12px}
+  .playlist-head{padding:10px;gap:7px;flex-wrap:wrap}
+  .playlist-head .row{gap:6px}
+  .playlist-head button{padding:8px 10px;font-size:12px}
+  .item{gap:8px;padding:10px 0;flex-wrap:wrap}
+  .item .row{gap:6px}
+  .days{grid-template-columns:repeat(7,minmax(95px,1fr))}
+}
+@media(max-width:390px){
+  .nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .nav button{font-size:11px;padding:7px 3px;min-height:40px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .top .row{align-items:flex-start}
+  .top #themeToggle{font-size:12px;padding:8px 10px}
+  .playlist-head .row{width:100%}
+  .playlist-head .row button{flex:1}
+}
+
 </style></head>
 <body><div class="app"><aside class="side"><div class="brand"><img src="./marwan-duck.jpg" alt="بطة مروان"> <span>مـروان</span></div><nav class="nav" id="nav">
 <button class="active" data-page="home">الرئيسية</button><button data-page="week">الجدول الأسبوعي</button><button data-page="reminders">التذكيرات</button><button data-page="study">جدول المذاكرة</button><button data-page="pomodoro">بومودورو</button><button data-page="youtube">يوتيوب المذاكرة</button><button data-page="settings">الإعدادات</button><button data-page="about">حول البرنامج</button></nav></aside>
