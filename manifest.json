@@ -1,0 +1,20 @@
+{
+  "name": "مروان | MARWAN",
+  "short_name": "MARWAN",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#151519",
+  "theme_color": "#704080",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/youssefahmedabodif7-dev/yousef-personal/main/yousef-duck.jpg",
+      "sizes": "640x640",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "scope": "./",
+  "id": "./"
+}
