@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><filter id="blur"><feGaussianBlur stdDeviation="18"/></filter><clipPath id="round"><rect x="0" y="0" width="512" height="512" rx="72"/></clipPath></defs>
+<g clip-path="url(#round)">
+<image href="./marwan-duck.jpg" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid slice" filter="url(#blur)" opacity=".8"/>
+<image href="./marwan-duck.jpg" x="46" y="46" width="420" height="420" preserveAspectRatio="xMidYMid meet"/>
+</g></svg>
