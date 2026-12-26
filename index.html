@@ -261,6 +261,31 @@ body,.side,.card,.day,input,textarea,select,.top{transition:background-color .2s
   .playlist-head .row button{flex:1}
 }
 
+
+/* Sidebar duck icon: fixed square, no stretching or flex shrink */
+.brand{min-width:0}
+.brand img{
+  display:block;
+  width:48px;
+  height:48px;
+  min-width:48px;
+  max-width:48px;
+  flex:0 0 48px;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  object-position:center;
+  border-radius:13px;
+  border:2px solid #9b72b5;
+  background:#241a2c;
+}
+.brand span{min-width:0;line-height:1.2}
+@media(max-width:760px){
+  .brand img{
+    width:42px;height:42px;min-width:42px;max-width:42px;
+    flex:0 0 42px;border-radius:11px;
+  }
+}
+
 </style></head>
 <body><div class="app"><aside class="side"><div class="brand"><img src="./marwan-duck.jpg" alt="بطة مروان"> <span>مـروان</span></div><nav class="nav" id="nav">
 <button class="active" data-page="home">الرئيسية</button><button data-page="week">الجدول الأسبوعي</button><button data-page="reminders">التذكيرات</button><button data-page="study">جدول المذاكرة</button><button data-page="pomodoro">بومودورو</button><button data-page="youtube">يوتيوب المذاكرة</button><button data-page="settings">الإعدادات</button><button data-page="about">حول البرنامج</button></nav></aside>
