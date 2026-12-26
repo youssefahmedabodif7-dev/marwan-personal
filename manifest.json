@@ -9,9 +9,9 @@
   "theme_color": "#704080",
   "icons": [
     {
-      "src": "./marwan-duck.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg",
+      "src": "./marwan-duck-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ],
