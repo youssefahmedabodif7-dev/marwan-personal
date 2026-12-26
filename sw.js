@@ -1,4 +1,4 @@
-const CACHE = "marwan-pwa-v5";
+const CACHE = "marwan-pwa-v6";
 const APP_FILES = ["./", "./index.html", "./manifest.json", "./duck.svg", "./marwan-duck.jpg", "./marwan-duck-icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_FILES)));
